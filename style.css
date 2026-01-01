@@ -1,0 +1,484 @@
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+  min-height: 100vh;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   CAR INTERIOR BACKGROUND
+   ======================================== */
+.car-interior {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse at 50% 100%, rgba(40,40,40,0.8) 0%, transparent 70%),
+    linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+  z-index: 0;
+}
+
+.car-interior::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent 0%, rgba(20,20,20,0.9) 100%);
+}
+
+.dashboard-glow {
+  position: fixed;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 200px;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ========================================
+   LAYOUT
+   ======================================== */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+.header {
+  text-align: center;
+  padding: 30px 0 20px;
+  background: rgba(20,20,20,0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.car-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 20px rgba(255,255,255,0.3));
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 15px;
+  border: 1px solid;
+}
+
+.status.disconnected {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #ff6b6b;
+}
+
+.status.connected {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+  color: #4ade80;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+.card {
+  background: rgba(30,30,30,0.8);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+button {
+  width: 100%;
+  background: linear-gradient(135deg, #333 0%, #222 100%);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+button:hover {
+  border-color: rgba(255,255,255,0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  background: rgba(60,60,60,0.5);
+  cursor: not-allowed;
+  transform: none;
+  border-color: rgba(255,255,255,0.05);
+}
+
+button.primary {
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  border-color: rgba(74, 144, 226, 0.5);
+}
+
+button.danger {
+  background: linear-gradient(135deg, #e24a4a 0%, #bd3535 100%);
+  border-color: rgba(226, 74, 74, 0.5);
+}
+
+button.success {
+  background: linear-gradient(135deg, #4ae290 0%, #35bd70 100%);
+  border-color: rgba(74, 226, 144, 0.5);
+}
+
+/* ========================================
+   CAR LAYOUT
+   ======================================== */
+.car-layout {
+  position: relative;
+  width: 100%;
+  padding: 30px 20px;
+  margin: 20px 0;
+}
+
+.car-outline {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  aspect-ratio: 3/4;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 60px 60px 30px 30px;
+  background: rgba(20,20,20,0.5);
+  padding: 20px;
+}
+
+.led-position {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.3);
+  background: rgba(40,40,40,0.8);
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.led-position:hover {
+  transform: scale(1.1);
+  border-color: rgba(255,255,255,0.6);
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.led-position.active {
+  animation: ledGlow 2s infinite;
+}
+
+@keyframes ledGlow {
+  0%, 100% { box-shadow: 0 0 10px currentColor, 0 0 20px currentColor; }
+  50% { box-shadow: 0 0 20px currentColor, 0 0 40px currentColor; }
+}
+
+/* ========================================
+   COLOR PICKER OVERLAY
+   ======================================== */
+.color-picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.color-picker-overlay.show {
+  display: flex;
+}
+
+.color-picker-panel {
+  background: rgba(40,40,40,0.95);
+  border-radius: 20px;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,0.2);
+  max-width: 350px;
+  width: 90%;
+}
+
+.picker-header {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+input[type="color"] {
+  width: 100%;
+  height: 150px;
+  border: 3px solid rgba(255,255,255,0.2);
+  border-radius: 15px;
+  cursor: pointer;
+  background: none;
+  margin-bottom: 20px;
+}
+
+/* ========================================
+   BRIGHTNESS CONTROL
+   ======================================== */
+.brightness-control {
+  margin: 20px 0;
+}
+
+.brightness-control label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #999;
+}
+
+.brightness-slider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+input[type="range"] {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.3);
+  box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.3);
+  box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+}
+
+.brightness-value {
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 45px;
+  text-align: right;
+  color: #4a90e2;
+}
+
+/* ========================================
+   PRESETS
+   ======================================== */
+.presets {
+  margin: 25px 0;
+}
+
+.presets h3 {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #999;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.preset-btn {
+  padding: 14px;
+  margin: 0;
+  font-size: 13px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(60,60,60,0.8) 0%, rgba(40,40,40,0.8) 100%);
+}
+
+/* ========================================
+   ZONE SELECTOR
+   ======================================== */
+.zone-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.zone-btn {
+  padding: 12px 8px;
+  margin: 0;
+  font-size: 11px;
+  background: rgba(60,60,60,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.zone-btn.active {
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  border-color: rgba(74, 144, 226, 0.5);
+}
+
+/* ========================================
+   CONTROLS
+   ======================================== */
+.controls {
+  display: none;
+}
+
+.controls.active {
+  display: block;
+}
+
+/* ========================================
+   MESSAGES
+   ======================================== */
+.error-message {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ff6b6b;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  display: none;
+  font-size: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.error-message.show {
+  display: block;
+}
+
+/* ========================================
+   DEBUG LOG
+   ======================================== */
+.debug-log {
+  background: rgba(20,20,20,0.9);
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  max-height: 150px;
+  overflow-y: auto;
+  display: none;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.debug-log.show {
+  display: block;
+}
+
+.debug-log div {
+  margin: 2px 0;
+  opacity: 0.8;
+}

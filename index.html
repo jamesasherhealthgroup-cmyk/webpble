@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Ambient Lighting</title>
+  
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQ2FyIEFtYmllbnQgTGlnaHRpbmciLCJzaG9ydF9uYW1lIjoiQ2FyIExFRCIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMWExYTFhIiwidGhlbWVfY29sb3IiOiIjMmEyYTJhIn0=">
+  <meta name="theme-color" content="#2a2a2a">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="car-interior"></div>
+  <div class="dashboard-glow"></div>
+  
+  <div class="container">
+    <div class="header">
+      <div class="car-icon">🚗</div>
+      <h1>Ambient Lighting</h1>
+      <div class="subtitle">Interior LED Control</div>
+      <div class="status disconnected" id="status">Disconnected</div>
+    </div>
+    
+    <div class="card">
+      <div id="errorMessage" class="error-message"></div>
+      
+      <button id="connectBtn" class="primary">⚡ Connect Vehicle System</button>
+      
+      <div id="controls" class="controls">
+        <div class="car-layout">
+          <div class="car-outline" id="carOutline">
+            <!-- LED positions will be generated here -->
+          </div>
+        </div>
+        
+        <div class="zone-selector">
+          <button class="zone-btn active" data-zone="all">All Zones</button>
+          <button class="zone-btn" data-zone="front">Front</button>
+          <button class="zone-btn" data-zone="rear">Rear</button>
+          <button class="zone-btn" data-zone="left">Left</button>
+          <button class="zone-btn" data-zone="right">Right</button>
+          <button class="zone-btn" data-zone="center">Center</button>
+        </div>
+        
+        <div class="brightness-control">
+          <label>Global Brightness</label>
+          <div class="brightness-slider">
+            <input type="range" id="brightness" min="0" max="255" value="128">
+            <span class="brightness-value" id="brightnessValue">50%</span>
+          </div>
+        </div>
+        
+        <div class="presets">
+          <h3>Quick Presets</h3>
+          <div class="preset-grid">
+            <button class="preset-btn" data-preset="warm">🔥 Warm White</button>
+            <button class="preset-btn" data-preset="cool">❄️ Cool Blue</button>
+            <button class="preset-btn" data-preset="sunset">🌅 Sunset</button>
+            <button class="preset-btn" data-preset="ocean">🌊 Ocean</button>
+            <button class="preset-btn" data-preset="forest">🌲 Forest</button>
+            <button class="preset-btn" data-preset="neon">⚡ Neon</button>
+          </div>
+        </div>
+        
+        <button id="offBtn" class="danger">Turn Off All Lights</button>
+        <button id="disconnectBtn">Disconnect</button>
+      </div>
+      
+      <div id="debugLog" class="debug-log"></div>
+    </div>
+  </div>
+
+  <!-- Color Picker Overlay -->
+  <div class="color-picker-overlay" id="colorPickerOverlay">
+    <div class="color-picker-panel">
+      <div class="picker-header" id="pickerHeader">LED Zone 1</div>
+      <input type="color" id="colorPicker" value="#ff0000">
+      <button id="applyColor" class="success">Apply Color</button>
+      <button id="cancelPicker">Cancel</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
